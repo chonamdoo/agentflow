@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="AgentFlow — macOS">
+  <title>AgentFlow — macOS 독 타일</title>
+  <path d="M512 0C204.8 0 102.4 0 51.2 51.2 0 102.4 0 204.8 0 512s0 409.6 51.2 460.8C102.4 1024 204.8 1024 512 1024s409.6 0 460.8-51.2C1024 921.6 1024 819.2 1024 512s0-409.6-51.2-460.8C921.6 0 819.2 0 512 0Z" fill="#0B0D12"/>
+  <g transform="translate(512 512) scale(0.72) translate(-512 -512)" fill="#F5A93C">
+    <path d="M478 190h68a44 44 0 0 1 41 28l196 520a40 40 0 0 1-37 54h-40a44 44 0 0 1-41-28L512 400 359 764a44 44 0 0 1-41 28h-40a40 40 0 0 1-37-54l196-520a44 44 0 0 1 41-28Z"/><rect x="372" y="588" width="280" height="90" rx="45"/>
+  </g>
+</svg>
