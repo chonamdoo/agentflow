@@ -3,7 +3,7 @@
   <h1>AgentFlow Desk</h1>
   <p>코딩 에이전트 세션, 1:1·멀티 봇 협업, 작업 흐름(DAG), 코드 변경(diff) 검토, 모바일 연결을 한 창에서 다루는 macOS 네이티브 앱</p>
   <p>
-    <a href="https://github.com/chonamdoo/agentflow/releases/tag/v0.7.11"><img src="https://img.shields.io/github/v/release/chonamdoo/agentflow?include_prereleases&label=Release&color=3B82F6" alt="Release v0.7.11" /></a>
+    <a href="https://github.com/chonamdoo/agentflow/releases/tag/v0.7.12"><img src="https://img.shields.io/github/v/release/chonamdoo/agentflow?include_prereleases&label=Release&color=3B82F6" alt="Release v0.7.12" /></a>
     <img src="https://img.shields.io/badge/macOS-14%2B%20Apple%20Silicon-0B0D12?logo=apple&logoColor=white" alt="macOS 14+ Apple Silicon" />
     <img src="https://img.shields.io/badge/UI-Rust%20GPUI%20(Metal%20%2B%20CoreText)-F5A93C" alt="Rust GPUI Metal CoreText" />
     <img src="https://img.shields.io/badge/Backend-Standalone%20Rust-1F2937" alt="Standalone Rust Backend" />
@@ -11,7 +11,7 @@
   </p>
   <p>
     <a href="#화면-미리보기">화면 미리보기</a> |
-    <a href="#v0711-주요-변경점">v0.7.11 변경점</a> |
+    <a href="#v0712-주요-변경점">v0.7.12 변경점</a> |
     <a href="#주요-기능">주요 기능</a> |
     <a href="#3단계-빠른-시작">빠른 시작</a> |
     <a href="#설치와-무결성-확인">설치</a> |
@@ -33,7 +33,7 @@ Metal과 CoreText 기반 Rust GPUI 화면에 단독 Rust 백엔드(`af-desk-serv
   <tr>
     <td align="center">
       <img src="./assets/screenshots/01-desktop-home.jpg" alt="다크 모드 데스크톱 홈과 프로젝트 작업 공간" />
-      <br /><sub><b>1. 홈과 작업 공간 (다크 모드)</b><br />왼쪽 탐색 막대에서 홈, 확인, 작업 흐름, 건강 스튜디오, 프로젝트, 1:1 봇과 그룹 대화를 전환하고 가운데에서 작업을 지시합니다.</sub>
+      <br /><sub><b>1. 홈과 작업 공간 (다크 모드)</b><br />왼쪽 탐색 막대에서 홈, 확인, 작업 흐름, 운영 점검, 프로젝트, 1:1 봇과 그룹 대화를 전환하고 가운데에서 작업을 지시합니다.</sub>
     </td>
   </tr>
   <tr>
@@ -65,18 +65,22 @@ Metal과 CoreText 기반 Rust GPUI 화면에 단독 Rust 백엔드(`af-desk-serv
   </tr>
 </table>
 
-## v0.7.11 주요 변경점
+## v0.7.12 주요 변경점
 
-- **모든 봇과 그룹 대화에 공통 `딥 드릴` 토글 적용**: 1:1 봇과 그룹 대화 입력창에서 턴 단위로 `딥 드릴`(Pass 1 질문 정제 후 Pass 2 실행)을 켜고 끌 수 있습니다. 일반 봇과 그룹 대화는 기본 OFF, 전용 `딥 드릴` 프리셋과 예약 스케줄은 기본 ON으로 시작합니다. 그룹 대화는 체인당 2-pass를 1회로 제한해 호출 폭증과 이중 재작성을 막고, 스케줄·감시 전용 봇은 그룹 대화 초대 대상에서 차단합니다.
-- **빠른 봇 프리셋 18종 확장과 지시문 동기화**: `딥 드릴`, `코딩`, `UI 디자인`, `QA 검증`, `시장조사`, `회귀 테스트 수호`, `코드 단순화 감사`, `기획·의사결정 검증` 등 18종 프리셋을 정비하고, 이미 만들어 둔 봇의 지시문을 최신 템플릿과 동기화할 수 있게 했습니다.
-- **전역 스케줄 허브와 자연어 일정 등록**: 데스크톱과 Android·iOS에서 예약 루틴을 한 화면에서 관리합니다. 자연어 일정 입력, 요일 선택기, 루틴별 `딥 드릴` ON/OFF를 지원합니다.
-- **로컬·모바일 QA 기기 제어와 종료 보호**: PR 생성 전에도 로컬 웹 브라우저와 Android 에뮬레이터·iOS 시뮬레이터에서 기기 상태 확인, 부팅·종료 보호, 화면 캡처를 실행합니다. 웹 미리보기 모드 전환이 되돌아가는 문제와 원격 PR 접기 토글도 정리했습니다.
-- **만료된 OAuth 계정 재로그인 안내**: AI 제공자 인증이 만료되면 설정 화면에서 격리 재로그인 명령을 확인·복사하거나 터미널로 바로 열어 재인증할 수 있습니다.
+- **`운영 점검` 화면과 3개 탭 정비**: 기존 전문 용어 위주의 표현을 `운영 점검`과 3개 탭(`봇·스킬 상태`, `문제 재현`, `스킬 자동 개선`)으로 고쳐 macOS GPUI, Android, iOS에 일관되게 반영했습니다.
+- **전 화면 GPUI 레이아웃 실측 검증**: 5개 창 크기(`900×640`~`1440×900`)와 다크·라이트 테마에서 `운영 점검`, `에이전트 구성`, `할 일` 체크리스트 바, 설정·연결·그룹 대화 화면을 실측해 세로 글자 깨짐과 헤더 겹침을 없앴습니다(실측 위반 0건).
+- **오토 컴팩션 내성 `할 일` 원장과 3프로바이더 Todo MCP 자동 주입**: SQLite 기반 세션별 `할 일` 원장(`session_work_items`)과 GPUI 체크리스트 바를 추가했습니다. 수동 `/compact`나 CLI 오토 컴팩션 뒤에도 미완료 작업과 원문 제약을 복원하며, Claude·Codex·Antigravity 세션 턴에 세션 범위 MCP(`afdesk_work_items`)를 자동 연결합니다. 완료 확정(`verified_done`)은 검증 근거(`evidence_ref`)와 사용자 경로에서만 허용합니다.
+- **`INSTRUCTIONS.md` 기본 스타터 단순화와 읽기 전용 코딩·리뷰 내장 스킬**: 기본 `INSTRUCTIONS.md`를 짧고 쉬운 시작용(ELI5·ASD-STE100 스타일)으로 바꾸고, 상세 코딩·리뷰 원칙은 읽기 전용 필수 번들 스킬로 분리했습니다.
+- **4플랫폼 UI 디자인 번들 스킬 추가**: macOS GPUI, 웹, Android, iOS 화면 설계 기준을 담은 `multi-platform-ui-design` 번들 스킬을 추가하고 UI 디자인 봇 프리셋에 연결했습니다.
+- **모노레포 하위 `cwd` 스킬 스캔 분리와 Claude 리뷰 전환 56% 경량화**: 프로젝트 지침 루트와 작업 경로(`cwd`) 스킬 스캔을 분리해 모노레포 하위 작업에 다른 플랫폼 스킬이 섞이는 문제를 없앴습니다. Claude 시스템 프롬프트의 중복 스킬 주입을 제거해 리뷰 전환 시 호스트 주입 크기를 `55,234 B`에서 약 `24 KiB`로 56% 줄였고, `에이전트 구성` 화면에 외부 MCP 격리 정책과 기본 프로필 CLI 동기화 중복 안내 배너를 추가했습니다.
+- **Android 동반 앱 `v0.7.12 (25)` Firebase 배포**: Android 네이티브 앱도 `v0.7.12` (`versionCode 25`)로 버전을 맞춰 Firebase App Distribution에 배포했습니다.
 
 ## 주요 기능
 
 | 영역 | 설명 |
 |---|---|
+| **`운영 점검` (봇·스킬 관리)** | `봇·스킬 상태`, `문제 재현`, `스킬 자동 개선` 3개 탭에서 봇별 실행 건강 지표, 장애 재현 절차 실행, 스킬 자동 개선 시험 기록을 한 화면에서 점검합니다. |
+| **오토 컴팩션 내성 `할 일` 원장과 `에이전트 구성`** | 세션별 `할 일` 체크리스트를 SQLite에 저장해 대화가 압축되어도 미완료 항목과 원문 제약을 유지합니다. `에이전트 구성` 화면에서 `메모리·파일`, `MCP 서버`, `적용된 설정`을 조회하고 외부 MCP 격리 정책과 기본 프로필 동기화 안내를 확인합니다. |
 | **1:1 봇과 멀티 봇 그룹 대화방** | 봇마다 역할, 지시문, 기본 AI 모델, 4단계 승인 수준을 정해 1:1로 대화합니다. 여러 봇을 한 방에 모아 **파이프라인**(순서대로 이어받기), **스탠드업**(차례대로 보고), **코디네이터**(조정자 분배) 방식으로 협업할 수 있습니다. |
 | **원클릭 기본 팀 파이프라인 5종** | 등록된 봇이 0개여도 프리셋을 고르면 필요한 봇을 자동으로 만들고 대화방을 엽니다. ① `신사업·기능 검증 파이프라인` ② `아이디어 → PRD → 구현 리뷰 파이프라인` ③ `UI/UX 시안 교차 고도화 루프` ④ `고객 피드백 → 우선순위 → 릴리스 기획 회의` ⑤ `런칭 전 최종 점검실 (Go / No-Go)`를 바로 쓸 수 있습니다. |
 | **공통 `딥 드릴` 2단계 실행** | 복잡한 요청에서 `딥 드릴`을 켜면 Pass 1(`NoTools`)에서 빠진 전제와 검증 기준을 정리해 프롬프트를 다시 쓰고, Pass 2에서 그 프롬프트로 실행합니다. 그룹 대화에서는 체인당 1회만 정제해 불필요한 중복 호출을 막습니다. |
@@ -89,7 +93,7 @@ Metal과 CoreText 기반 Rust GPUI 화면에 단독 Rust 백엔드(`af-desk-serv
 
 ## 3단계 빠른 시작
 
-1. **앱 설치 및 첫 실행**: 아래 [설치와 무결성 확인](#설치와-무결성-확인) 절차에 따라 `AgentFlow-0.7.11-apple-silicon.dmg`를 설치하고 앱을 엽니다.
+1. **앱 설치 및 첫 실행**: 아래 [설치와 무결성 확인](#설치와-무결성-확인) 절차에 따라 `AgentFlow-0.7.12-apple-silicon.dmg`를 설치하고 앱을 엽니다.
 2. **AI 제공자 연결**: 왼쪽 아래 설정에서 사용하는 AI 제공자 계정을 연결하고, 필요하면 할당량 한도 도달 시 자동 전환(failover) 순서를 지정합니다.
 3. **프로젝트 또는 팀 파이프라인 시작**: 기존 로컬 저장소를 프로젝트로 등록해 코딩 세션을 열거나, `그룹 대화 +`에서 기본 팀 파이프라인 5종 중 하나를 선택해 첫 작업을 실행합니다.
 
@@ -99,7 +103,7 @@ Metal과 CoreText 기반 Rust GPUI 화면에 단독 Rust 백엔드(`af-desk-serv
 
 ### 1. 다운로드 및 설치
 
-1. [Releases (`v0.7.11`)](https://github.com/chonamdoo/agentflow/releases/tag/v0.7.11)에서 `AgentFlow-0.7.11-apple-silicon.dmg`를 내려받습니다.
+1. [Releases (`v0.7.12`)](https://github.com/chonamdoo/agentflow/releases/tag/v0.7.12)에서 `AgentFlow-0.7.12-apple-silicon.dmg`를 내려받습니다.
 2. DMG를 열고 `AgentFlow.app`을 `응용 프로그램(Applications)` 폴더로 옮깁니다.
 3. 로컬 Ad-hoc 서명 프리뷰 빌드이므로 처음 실행할 때 macOS Gatekeeper 경고가 나올 수 있습니다. 아래 두 방법 중 하나로 실행을 허용합니다.
    - **시스템 설정 › 개인정보 보호 및 보안 › 확인 없이 열기** 클릭
@@ -113,14 +117,14 @@ Metal과 CoreText 기반 Rust GPUI 화면에 단독 Rust 백엔드(`af-desk-serv
 릴리스에 함께 올라온 `.sha256` 파일로 내려받은 DMG가 손상되지 않았는지 확인합니다.
 
 ```sh
-shasum -a 256 -c AgentFlow-0.7.11-apple-silicon.dmg.sha256
+shasum -a 256 -c AgentFlow-0.7.12-apple-silicon.dmg.sha256
 ```
 
 `.sha256` 파일 없이 해시값을 직접 비교하려면 아래 명령을 실행합니다.
 
 ```sh
-shasum -a 256 AgentFlow-0.7.11-apple-silicon.dmg
-# 88b9148c7accb7953c7d6ab150b24520a2aa1754622d02aca79efc17007d6b53  AgentFlow-0.7.11-apple-silicon.dmg
+shasum -a 256 AgentFlow-0.7.12-apple-silicon.dmg
+# 338ac995900d09941e2f445c71c1b6ac33fbb9a63cf2cb741cfe9bf938ad1de8  AgentFlow-0.7.12-apple-silicon.dmg
 ```
 
 ### 3. 업데이트
