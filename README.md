@@ -3,6 +3,17 @@
   <h1>AgentFlow Desk</h1>
   <p>코딩 에이전트 세션, 1:1·멀티 봇 협업, 작업 흐름(DAG), 코드 변경(diff) 검토, 모바일 연결을 한 창에서 다루는 macOS 네이티브 앱</p>
   <p>
+    <a href="https://github.com/chonamdoo/agentflow/releases/download/v0.7.12/AgentFlow-0.7.12-apple-silicon.dmg">
+      <img src="./assets/download-macos-button.svg" width="264" height="52" alt="Download for macOS" />
+    </a>
+  </p>
+  <p>
+    <b><a href="https://github.com/chonamdoo/agentflow/releases/download/v0.7.12/AgentFlow-0.7.12-apple-silicon.dmg">AgentFlow 다운로드 (v0.7.12)</a></b> ·
+    <b><a href="https://github.com/chonamdoo/agentflow/releases/tag/v0.7.12">릴리스 노트 →</a></b>
+    <br />
+    <sub>Apple Developer ID 공증 완료 · macOS 14+ Apple Silicon · 모바일 동반 앱: <a href="#모바일-동반-앱-다크-모드">iOS · Android</a></sub>
+  </p>
+  <p>
     <a href="https://github.com/chonamdoo/agentflow/releases/tag/v0.7.12"><img src="https://img.shields.io/github/v/release/chonamdoo/agentflow?include_prereleases&label=Release&color=3B82F6" alt="Release v0.7.12" /></a>
     <img src="https://img.shields.io/badge/macOS-14%2B%20Apple%20Silicon-0B0D12?logo=apple&logoColor=white" alt="macOS 14+ Apple Silicon" />
     <img src="https://img.shields.io/badge/UI-Rust%20GPUI%20(Metal%20%2B%20CoreText)-F5A93C" alt="Rust GPUI Metal CoreText" />
