@@ -3,18 +3,18 @@
   <h1>AgentFlow Desk</h1>
   <p>코딩 에이전트 세션, 1:1·멀티 봇 협업, 작업 흐름(DAG), 코드 변경(diff) 검토, 모바일 연결을 한 창에서 다루는 macOS 네이티브 앱</p>
   <p>
-    <a href="https://github.com/chonamdoo/agentflow/releases/download/v0.7.12/AgentFlow-0.7.12-apple-silicon.dmg">
+    <a href="https://github.com/chonamdoo/agentflow/releases/download/v0.7.13/AgentFlow-0.7.13-apple-silicon.dmg">
       <img src="./assets/download-macos-button.svg" width="264" height="52" alt="Download for macOS" />
     </a>
   </p>
   <p>
-    <b><a href="https://github.com/chonamdoo/agentflow/releases/download/v0.7.12/AgentFlow-0.7.12-apple-silicon.dmg">AgentFlow 다운로드 (v0.7.12)</a></b> ·
-    <b><a href="https://github.com/chonamdoo/agentflow/releases/tag/v0.7.12">릴리스 노트 →</a></b>
+    <b><a href="https://github.com/chonamdoo/agentflow/releases/download/v0.7.13/AgentFlow-0.7.13-apple-silicon.dmg">AgentFlow 다운로드 (v0.7.13)</a></b> ·
+    <b><a href="https://github.com/chonamdoo/agentflow/releases/tag/v0.7.13">릴리스 노트 →</a></b>
     <br />
-    <sub>Apple Developer ID 공증 완료 · macOS 14+ Apple Silicon · 모바일 동반 앱: <a href="#모바일-동반-앱-다크-모드">iOS · Android</a></sub>
+    <sub>Apple Developer ID 공증·이중 스테이플링 완료 · macOS 14+ Apple Silicon · 모바일 동반 앱: <a href="#모바일-동반-앱-다크-모드">iOS · Android</a></sub>
   </p>
   <p>
-    <a href="https://github.com/chonamdoo/agentflow/releases/tag/v0.7.12"><img src="https://img.shields.io/github/v/release/chonamdoo/agentflow?include_prereleases&label=Release&color=3B82F6" alt="Release v0.7.12" /></a>
+    <a href="https://github.com/chonamdoo/agentflow/releases/tag/v0.7.13"><img src="https://img.shields.io/github/v/release/chonamdoo/agentflow?include_prereleases&label=Release&color=3B82F6" alt="Release v0.7.13" /></a>
     <img src="https://img.shields.io/badge/macOS-14%2B%20Apple%20Silicon-0B0D12?logo=apple&logoColor=white" alt="macOS 14+ Apple Silicon" />
     <img src="https://img.shields.io/badge/UI-Rust%20GPUI%20(Metal%20%2B%20CoreText)-F5A93C" alt="Rust GPUI Metal CoreText" />
     <img src="https://img.shields.io/badge/Backend-Standalone%20Rust-1F2937" alt="Standalone Rust Backend" />
@@ -22,7 +22,7 @@
   </p>
   <p>
     <a href="#화면-미리보기">화면 미리보기</a> |
-    <a href="#v0712-주요-변경점">v0.7.12 변경점</a> |
+    <a href="#v0713-주요-변경점">v0.7.13 변경점</a> |
     <a href="#주요-기능">주요 기능</a> |
     <a href="#3단계-빠른-시작">빠른 시작</a> |
     <a href="#설치와-무결성-확인">설치</a> |
@@ -76,20 +76,20 @@ Metal과 CoreText 기반 Rust GPUI 화면에 단독 Rust 백엔드(`af-desk-serv
   </tr>
 </table>
 
-## v0.7.12 주요 변경점
+## v0.7.13 주요 변경점
 
-- **`운영 점검` 화면과 3개 탭 정비**: 기존 전문 용어 위주의 표현을 `운영 점검`과 3개 탭(`봇·스킬 상태`, `문제 재현`, `스킬 자동 개선`)으로 고쳐 macOS GPUI, Android, iOS에 일관되게 반영했습니다.
-- **전 화면 GPUI 레이아웃 실측 검증**: 5개 창 크기(`900×640`~`1440×900`)와 다크·라이트 테마에서 `운영 점검`, `에이전트 구성`, `할 일` 체크리스트 바, 설정·연결·그룹 대화 화면을 실측해 세로 글자 깨짐과 헤더 겹침을 없앴습니다(실측 위반 0건).
-- **오토 컴팩션 내성 `할 일` 원장과 3프로바이더 Todo MCP 자동 주입**: SQLite 기반 세션별 `할 일` 원장(`session_work_items`)과 GPUI 체크리스트 바를 추가했습니다. 수동 `/compact`나 CLI 오토 컴팩션 뒤에도 미완료 작업과 원문 제약을 복원하며, Claude·Codex·Antigravity 세션 턴에 세션 범위 MCP(`afdesk_work_items`)를 자동 연결합니다. 완료 확정(`verified_done`)은 검증 근거(`evidence_ref`)와 사용자 경로에서만 허용합니다.
-- **`INSTRUCTIONS.md` 기본 스타터 단순화와 읽기 전용 코딩·리뷰 내장 스킬**: 기본 `INSTRUCTIONS.md`를 짧고 쉬운 시작용(ELI5·ASD-STE100 스타일)으로 바꾸고, 상세 코딩·리뷰 원칙은 읽기 전용 필수 번들 스킬로 분리했습니다.
-- **4플랫폼 UI 디자인 번들 스킬 추가**: macOS GPUI, 웹, Android, iOS 화면 설계 기준을 담은 `multi-platform-ui-design` 번들 스킬을 추가하고 UI 디자인 봇 프리셋에 연결했습니다.
-- **모노레포 하위 `cwd` 스킬 스캔 분리와 Claude 리뷰 전환 56% 경량화**: 프로젝트 지침 루트와 작업 경로(`cwd`) 스킬 스캔을 분리해 모노레포 하위 작업에 다른 플랫폼 스킬이 섞이는 문제를 없앴습니다. Claude 시스템 프롬프트의 중복 스킬 주입을 제거해 리뷰 전환 시 호스트 주입 크기를 `55,234 B`에서 약 `24 KiB`로 56% 줄였고, `에이전트 구성` 화면에 외부 MCP 격리 정책과 기본 프로필 CLI 동기화 중복 안내 배너를 추가했습니다.
-- **Android 동반 앱 `v0.7.12 (25)` Firebase 배포**: Android 네이티브 앱도 `v0.7.12` (`versionCode 25`)로 버전을 맞춰 Firebase App Distribution에 배포했습니다.
+- **`응답 말투` 5종 선택기**: `쉬운 설명·간결체`(기본값, 숨김 ELI5 + ASD-STE100 규칙 자동 적용), `실용·핵심형`, `친근·협업형`, `직접 입력`, `사용 안 함` 5종 응답 말투를 `설정 → 일반`, `에이전트 구성`, 로컬 웹 UI에 동시 반영했습니다.
+- **빈 `INSTRUCTIONS.md` 기본 스타터**: 기본 `INSTRUCTIONS.md`를 빈 스타터로 전환했습니다. 사용자가 적은 추가 지침은 선택한 숨김 응답 말투와 함께 Claude·Codex·Antigravity에 공통 적용되며, 기존 CLI 수동 동기화 정리도 지원합니다.
+- **번들 스킬 확장 (`coding-and-review-principles@1.1.0` · `database-design@1.0.0`)**: 영문(`write-for-work`) 언어 무관 코딩·리뷰 원칙 스킬(`1.1.0`)을 코드 개발·코드 리뷰 워크플로우에 자동 주입(UI 숨김·읽기 전용)하고, RDB·NoSQL 범용 DB 설계 스킬 `database-design@1.0.0`을 MCP-over-Skills 번들에 신규 등록했습니다.
+- **`에이전트 구성` 1줄 사이드바 정비 및 실시간 계약 동기화**: `에이전트 구성` 사이드바를 1줄 레이아웃으로 정비하고 실시간 `Snapshot` 및 웹 계약을 동기화했습니다.
+- **Apple Developer ID 서명·공증 및 `.app`/`.dmg` 이중 스테이플링**: `.app` 번들과 `.dmg` 설치 파일 모두에 공증과 스테이플링을 완료해 별도 우회 명령 없이 바로 실행할 수 있습니다.
 
 ## 주요 기능
 
 | 영역 | 설명 |
 |---|---|
+| **`응답 말투` 5종 선택기와 빈 `INSTRUCTIONS.md`** | `설정 → 일반`, `에이전트 구성`, 웹 UI에서 5종 응답 말투를 고르고, 빈 `INSTRUCTIONS.md`에 적은 추가 지침을 숨김 말투와 함께 Claude·Codex·Antigravity에 공통 적용합니다. |
+| **번들 스킬 (`coding-and-review-principles@1.1.0` · `database-design@1.0.0`)** | 영문 언어 무관 코딩·리뷰 원칙 스킬을 코드 개발·리뷰 흐름에 자동 주입(숨김·읽기 전용)하고, RDB·NoSQL 범용 `database-design` MCP-over-Skills를 제공합니다. |
 | **`운영 점검` (봇·스킬 관리)** | `봇·스킬 상태`, `문제 재현`, `스킬 자동 개선` 3개 탭에서 봇별 실행 건강 지표, 장애 재현 절차 실행, 스킬 자동 개선 시험 기록을 한 화면에서 점검합니다. |
 | **오토 컴팩션 내성 `할 일` 원장과 `에이전트 구성`** | 세션별 `할 일` 체크리스트를 SQLite에 저장해 대화가 압축되어도 미완료 항목과 원문 제약을 유지합니다. `에이전트 구성` 화면에서 `메모리·파일`, `MCP 서버`, `적용된 설정`을 조회하고 외부 MCP 격리 정책과 기본 프로필 동기화 안내를 확인합니다. |
 | **1:1 봇과 멀티 봇 그룹 대화방** | 봇마다 역할, 지시문, 기본 AI 모델, 4단계 승인 수준을 정해 1:1로 대화합니다. 여러 봇을 한 방에 모아 **파이프라인**(순서대로 이어받기), **스탠드업**(차례대로 보고), **코디네이터**(조정자 분배) 방식으로 협업할 수 있습니다. |
@@ -104,7 +104,7 @@ Metal과 CoreText 기반 Rust GPUI 화면에 단독 Rust 백엔드(`af-desk-serv
 
 ## 3단계 빠른 시작
 
-1. **앱 설치 및 첫 실행**: 아래 [설치와 무결성 확인](#설치와-무결성-확인) 절차에 따라 `AgentFlow-0.7.12-apple-silicon.dmg`를 설치하고 앱을 엽니다.
+1. **앱 설치 및 첫 실행**: 아래 [설치와 무결성 확인](#설치와-무결성-확인) 절차에 따라 `AgentFlow-0.7.13-apple-silicon.dmg`를 설치하고 앱을 엽니다.
 2. **AI 제공자 연결**: 왼쪽 아래 설정에서 사용하는 AI 제공자 계정을 연결하고, 필요하면 할당량 한도 도달 시 자동 전환(failover) 순서를 지정합니다.
 3. **프로젝트 또는 팀 파이프라인 시작**: 기존 로컬 저장소를 프로젝트로 등록해 코딩 세션을 열거나, `그룹 대화 +`에서 기본 팀 파이프라인 5종 중 하나를 선택해 첫 작업을 실행합니다.
 
@@ -114,23 +114,23 @@ Metal과 CoreText 기반 Rust GPUI 화면에 단독 Rust 백엔드(`af-desk-serv
 
 ### 1. 다운로드 및 설치
 
-1. [Releases (`v0.7.12`)](https://github.com/chonamdoo/agentflow/releases/tag/v0.7.12)에서 `AgentFlow-0.7.12-apple-silicon.dmg`를 내려받습니다.
+1. [Releases (`v0.7.13`)](https://github.com/chonamdoo/agentflow/releases/tag/v0.7.13)에서 `AgentFlow-0.7.13-apple-silicon.dmg`를 내려받습니다.
 2. DMG를 열고 `AgentFlow.app`을 `응용 프로그램(Applications)` 폴더로 옮깁니다.
-3. Apple Developer ID 서명과 공증(Notarization)을 완료한 빌드이므로 별도 터미널 우회 명령 없이 `AgentFlow.app`을 바로 실행할 수 있습니다.
+3. Apple Developer ID 서명·공증(Notarization)과 `.app`/`.dmg` 이중 스테이플링을 완료한 빌드이므로 별도 터미널 우회 명령 없이 `AgentFlow.app`을 바로 실행할 수 있습니다.
 
 ### 2. SHA-256 무결성 확인
 
 릴리스에 함께 올라온 `.sha256` 파일로 내려받은 DMG가 손상되지 않았는지 확인합니다.
 
 ```sh
-shasum -a 256 -c AgentFlow-0.7.12-apple-silicon.dmg.sha256
+shasum -a 256 -c AgentFlow-0.7.13-apple-silicon.dmg.sha256
 ```
 
 `.sha256` 파일 없이 해시값을 직접 비교하려면 아래 명령을 실행합니다.
 
 ```sh
-shasum -a 256 AgentFlow-0.7.12-apple-silicon.dmg
-# 8addcbd90979d1db8e4b6b2aadcf023f2e0e91b9b6ccf115f302bf7d63821a92  AgentFlow-0.7.12-apple-silicon.dmg
+shasum -a 256 AgentFlow-0.7.13-apple-silicon.dmg
+# 61d84a9d9f9927272b32528c9f818f948199f121dbc371d496cacd5ac48e3492  AgentFlow-0.7.13-apple-silicon.dmg
 ```
 
 ### 3. 업데이트
