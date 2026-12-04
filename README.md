@@ -105,12 +105,12 @@ Metal과 CoreText 기반 Rust GPUI 화면에 단독 Rust 백엔드(`af-desk-serv
 
 1. [Releases (`v0.7.12`)](https://github.com/chonamdoo/agentflow/releases/tag/v0.7.12)에서 `AgentFlow-0.7.12-apple-silicon.dmg`를 내려받습니다.
 2. DMG를 열고 `AgentFlow.app`을 `응용 프로그램(Applications)` 폴더로 옮깁니다.
-3. 로컬 Ad-hoc 서명 프리뷰 빌드이므로 처음 실행할 때 macOS Gatekeeper 경고가 나올 수 있습니다. 아래 두 방법 중 하나로 실행을 허용합니다.
-   - **시스템 설정 › 개인정보 보호 및 보안 › 확인 없이 열기** 클릭
-   - 또는 터미널에서 아래 명령을 한 번 실행한 뒤 앱 열기:
+3. Apple 공증이 없는 로컬 Ad-hoc 서명 프리뷰 빌드이므로, 다른 Mac에서 처음 실행할 때 macOS Gatekeeper 경고나 "손상되었기 때문에 열 수 없습니다" 안내가 나올 수 있습니다. 아래 두 방법 중 하나로 실행을 허용합니다.
+   - 터미널에서 아래 명령을 한 번 실행해 격리·확장 속성을 제거한 뒤 앱 열기:
      ```sh
-     xattr -dr com.apple.quarantine /Applications/AgentFlow.app
+     xattr -cr /Applications/AgentFlow.app
      ```
+   - 또는 **시스템 설정 › 개인정보 보호 및 보안 › 확인 없이 열기** 클릭
 
 ### 2. SHA-256 무결성 확인
 
@@ -124,7 +124,7 @@ shasum -a 256 -c AgentFlow-0.7.12-apple-silicon.dmg.sha256
 
 ```sh
 shasum -a 256 AgentFlow-0.7.12-apple-silicon.dmg
-# 338ac995900d09941e2f445c71c1b6ac33fbb9a63cf2cb741cfe9bf938ad1de8  AgentFlow-0.7.12-apple-silicon.dmg
+# fbedb63cddda16689fa3f236a3355dc5b37034d71b8e3b848b5d8a4828d57b2b  AgentFlow-0.7.12-apple-silicon.dmg
 ```
 
 ### 3. 업데이트
