@@ -3,18 +3,18 @@
   <h1>AgentFlow Desk</h1>
   <p>코딩 에이전트 세션, 1:1·멀티 봇 협업, 작업 흐름(DAG), 코드 변경(diff) 검토, 모바일 연결을 한 창에서 다루는 macOS 네이티브 앱</p>
   <p>
-    <a href="https://github.com/chonamdoo/agentflow/releases/download/v0.7.13/AgentFlow-0.7.13-apple-silicon.dmg">
+    <a href="https://github.com/chonamdoo/agentflow/releases/download/v0.7.14/AgentFlow-0.7.14-apple-silicon.dmg">
       <img src="./assets/download-macos-button.svg" width="264" height="52" alt="Download for macOS" />
     </a>
   </p>
   <p>
-    <b><a href="https://github.com/chonamdoo/agentflow/releases/download/v0.7.13/AgentFlow-0.7.13-apple-silicon.dmg">AgentFlow 다운로드 (v0.7.13)</a></b> ·
-    <b><a href="https://github.com/chonamdoo/agentflow/releases/tag/v0.7.13">릴리스 노트 →</a></b>
+    <b><a href="https://github.com/chonamdoo/agentflow/releases/download/v0.7.14/AgentFlow-0.7.14-apple-silicon.dmg">AgentFlow 다운로드 (v0.7.14)</a></b> ·
+    <b><a href="https://github.com/chonamdoo/agentflow/releases/tag/v0.7.14">릴리스 노트 →</a></b>
     <br />
     <sub>Apple Developer ID 공증·이중 스테이플링 완료 · macOS 14+ Apple Silicon · 모바일 동반 앱: <a href="#모바일-동반-앱-다크-모드">iOS · Android</a></sub>
   </p>
   <p>
-    <a href="https://github.com/chonamdoo/agentflow/releases/tag/v0.7.13"><img src="https://img.shields.io/github/v/release/chonamdoo/agentflow?include_prereleases&label=Release&color=3B82F6" alt="Release v0.7.13" /></a>
+    <a href="https://github.com/chonamdoo/agentflow/releases/tag/v0.7.14"><img src="https://img.shields.io/github/v/release/chonamdoo/agentflow?include_prereleases&label=Release&color=3B82F6" alt="Release v0.7.14" /></a>
     <img src="https://img.shields.io/badge/macOS-14%2B%20Apple%20Silicon-0B0D12?logo=apple&logoColor=white" alt="macOS 14+ Apple Silicon" />
     <img src="https://img.shields.io/badge/UI-Rust%20GPUI%20(Metal%20%2B%20CoreText)-F5A93C" alt="Rust GPUI Metal CoreText" />
     <img src="https://img.shields.io/badge/Backend-Standalone%20Rust-1F2937" alt="Standalone Rust Backend" />
@@ -22,7 +22,7 @@
   </p>
   <p>
     <a href="#화면-미리보기">화면 미리보기</a> |
-    <a href="#v0713-주요-변경점">v0.7.13 변경점</a> |
+    <a href="#v0714-주요-변경점">v0.7.14 변경점</a> |
     <a href="#주요-기능">주요 기능</a> |
     <a href="#3단계-빠른-시작">빠른 시작</a> |
     <a href="#설치와-무결성-확인">설치</a> |
@@ -76,12 +76,13 @@ Metal과 CoreText 기반 Rust GPUI 화면에 단독 Rust 백엔드(`af-desk-serv
   </tr>
 </table>
 
-## v0.7.13 주요 변경점
+## v0.7.14 주요 변경점
 
-- **`응답 말투` 5종 선택기**: `쉬운 설명·간결체`(기본값, 숨김 ELI5 + ASD-STE100 규칙 자동 적용), `실용·핵심형`, `친근·협업형`, `직접 입력`, `사용 안 함` 5종 응답 말투를 `설정 → 일반`, `에이전트 구성`, 로컬 웹 UI에 동시 반영했습니다.
-- **빈 `INSTRUCTIONS.md` 기본 스타터**: 기본 `INSTRUCTIONS.md`를 빈 스타터로 전환했습니다. 사용자가 적은 추가 지침은 선택한 숨김 응답 말투와 함께 Claude·Codex·Antigravity에 공통 적용되며, 기존 CLI 수동 동기화 정리도 지원합니다.
-- **번들 스킬 확장 (`coding-and-review-principles@1.1.0` · `database-design@1.0.0`)**: 영문(`write-for-work`) 언어 무관 코딩·리뷰 원칙 스킬(`1.1.0`)을 코드 개발·코드 리뷰 워크플로우에 자동 주입(UI 숨김·읽기 전용)하고, RDB·NoSQL 범용 DB 설계 스킬 `database-design@1.0.0`을 MCP-over-Skills 번들에 신규 등록했습니다.
-- **`에이전트 구성` 1줄 사이드바 정비 및 실시간 계약 동기화**: `에이전트 구성` 사이드바를 1줄 레이아웃으로 정비하고 실시간 `Snapshot` 및 웹 계약을 동기화했습니다.
+- **구버전·미지원 모델 사전 검증 및 무부작용 복구**: 구버전이나 프로바이더(예: Codex)에서 지원하지 않는 모델이 지정된 경우 사전 검증·자동 폴백으로 전환하고, `unsupported_model` 응답 시 1회 무부작용 복구를 실행합니다.
+- **`@봇 멘션`·`다시 하기` 모델 반영 및 첨부·대화 맥락 보존**: `@봇 멘션` 및 `다시 하기` 실행 시 입력창 선택 모델을 반영하고 PNG/파일 첨부 원형을 보존하며, 실패·`@봇` 턴 이후 모델 전환 시에도 직전 대화·첨부 맥락을 유지합니다.
+- **프로젝트 하위 대화 즉시 삭제 (0ms 낙관적 닫기)**: 프로젝트 하위 대화 삭제 시 UI에서 0ms 낙관적으로 즉시 닫고, 서버 worktree 정리 전 WebSocket으로 삭제 이벤트를 즉시 푸시합니다.
+- **전 화면 실시간 UI 동기화 및 웹 계약 정렬**: 봇 승인 배지·그룹방 카드·자동화/예약·운영 점검·MCP 마켓플레이스·설정 롤백·WS 재연결 동기화를 보강하고 웹 SPA 딥링크/아카이브 세션 계약을 정렬했습니다.
+- **프로젝트 상단 탭 바 잘림 수정 및 회귀 시나리오 추가**: 프로젝트 상단 탭 바 `프로젝트 제거` 버튼 잘림을 수정(5개 창 크기 × 다크/라이트 실측 0 위반)하고, 회귀 점검 시나리오(`docs/qa/regression-scenarios.md`)를 추가했습니다.
 - **Apple Developer ID 서명·공증 및 `.app`/`.dmg` 이중 스테이플링**: `.app` 번들과 `.dmg` 설치 파일 모두에 공증과 스테이플링을 완료해 별도 우회 명령 없이 바로 실행할 수 있습니다.
 
 ## 주요 기능
@@ -104,7 +105,7 @@ Metal과 CoreText 기반 Rust GPUI 화면에 단독 Rust 백엔드(`af-desk-serv
 
 ## 3단계 빠른 시작
 
-1. **앱 설치 및 첫 실행**: 아래 [설치와 무결성 확인](#설치와-무결성-확인) 절차에 따라 `AgentFlow-0.7.13-apple-silicon.dmg`를 설치하고 앱을 엽니다.
+1. **앱 설치 및 첫 실행**: 아래 [설치와 무결성 확인](#설치와-무결성-확인) 절차에 따라 `AgentFlow-0.7.14-apple-silicon.dmg`를 설치하고 앱을 엽니다.
 2. **AI 제공자 연결**: 왼쪽 아래 설정에서 사용하는 AI 제공자 계정을 연결하고, 필요하면 할당량 한도 도달 시 자동 전환(failover) 순서를 지정합니다.
 3. **프로젝트 또는 팀 파이프라인 시작**: 기존 로컬 저장소를 프로젝트로 등록해 코딩 세션을 열거나, `그룹 대화 +`에서 기본 팀 파이프라인 5종 중 하나를 선택해 첫 작업을 실행합니다.
 
@@ -114,7 +115,7 @@ Metal과 CoreText 기반 Rust GPUI 화면에 단독 Rust 백엔드(`af-desk-serv
 
 ### 1. 다운로드 및 설치
 
-1. [Releases (`v0.7.13`)](https://github.com/chonamdoo/agentflow/releases/tag/v0.7.13)에서 `AgentFlow-0.7.13-apple-silicon.dmg`를 내려받습니다.
+1. [Releases (`v0.7.14`)](https://github.com/chonamdoo/agentflow/releases/tag/v0.7.14)에서 `AgentFlow-0.7.14-apple-silicon.dmg`를 내려받습니다.
 2. DMG를 열고 `AgentFlow.app`을 `응용 프로그램(Applications)` 폴더로 옮깁니다.
 3. Apple Developer ID 서명·공증(Notarization)과 `.app`/`.dmg` 이중 스테이플링을 완료한 빌드이므로 별도 터미널 우회 명령 없이 `AgentFlow.app`을 바로 실행할 수 있습니다.
 
@@ -123,14 +124,14 @@ Metal과 CoreText 기반 Rust GPUI 화면에 단독 Rust 백엔드(`af-desk-serv
 릴리스에 함께 올라온 `.sha256` 파일로 내려받은 DMG가 손상되지 않았는지 확인합니다.
 
 ```sh
-shasum -a 256 -c AgentFlow-0.7.13-apple-silicon.dmg.sha256
+shasum -a 256 -c AgentFlow-0.7.14-apple-silicon.dmg.sha256
 ```
 
 `.sha256` 파일 없이 해시값을 직접 비교하려면 아래 명령을 실행합니다.
 
 ```sh
-shasum -a 256 AgentFlow-0.7.13-apple-silicon.dmg
-# 61d84a9d9f9927272b32528c9f818f948199f121dbc371d496cacd5ac48e3492  AgentFlow-0.7.13-apple-silicon.dmg
+shasum -a 256 AgentFlow-0.7.14-apple-silicon.dmg
+# e674da993c0bca46c1feb5137612c98d9304711a978d16f7e4a2e42c12340615  AgentFlow-0.7.14-apple-silicon.dmg
 ```
 
 ### 3. 업데이트
